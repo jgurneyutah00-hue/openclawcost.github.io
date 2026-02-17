@@ -1,74 +1,135 @@
 {
-  "project": "OpenClaw Cost Calculator",
+  "projectName": "OpenClaw Cost Calculator & Pricing Guide",
+  "projectUrl": "https://openclawcost.github.io",
   "launchDate": "2026-02-17",
   "revenueStreams": [
     {
-      "type": "direct_sales",
+      "type": "affiliate",
+      "name": "DigitalOcean",
+      "signupUrl": "https://www.digitalocean.com/go/affiliates",
+      "referralLink": "https://m.do.co/c/OPENCLAWCOST",
+      "commission": "$25-100 per signup",
+      "status": "pending_signup",
+      "utmTracking": "utm_source=openclawcost&utm_medium=website&utm_campaign=hosting"
+    },
+    {
+      "type": "affiliate",
+      "name": "Hetzner",
+      "signupUrl": "https://www.hetzner.com/webhosting/affiliate-program/",
+      "referralLink": "https://hetzner.cloud/?ref=OPENCLAWCOST",
+      "commission": "€10 per referral",
+      "status": "pending_signup",
+      "utmTracking": "utm_source=openclawcost&utm_medium=website&utm_campaign=hosting"
+    },
+    {
+      "type": "affiliate",
+      "name": "OpenAI",
+      "signupUrl": "N/A - No affiliate program",
+      "referralLink": "https://platform.openai.com/signup",
+      "commission": "N/A",
+      "status": "not_available",
+      "notes": "OpenAI does not have a public affiliate program"
+    },
+    {
+      "type": "affiliate",
+      "name": "Anthropic",
+      "signupUrl": "N/A - No affiliate program",
+      "referralLink": "https://console.anthropic.com/",
+      "commission": "N/A",
+      "status": "not_available",
+      "notes": "Anthropic does not have a public affiliate program"
+    },
+    {
+      "type": "affiliate",
+      "name": "Fiverr",
+      "signupUrl": "https://www.fiverr.com/affiliates",
+      "referralLink": "https://www.fiverr.com/s/OPENCLAWCOST",
+      "commission": "$15-150 per first-time buyer",
+      "status": "pending_signup",
+      "utmTracking": "utm_source=openclawcost&utm_medium=website&utm_campaign=services"
+    },
+    {
+      "type": "affiliate",
+      "name": "Amazon AWS",
+      "signupUrl": "https://affiliate-program.amazon.com/",
+      "referralLink": "https://aws.amazon.com/",
+      "commission": "Variable",
+      "status": "pending_signup"
+    },
+    {
+      "type": "direct_sale",
       "name": "Premium Cost Analysis Report",
       "price": 19,
-      "platform": "Stripe",
-      "link": "https://buy.stripe.com/test_eVqeVddExej14Qw0ah57W00",
-      "sales": [],
-      "totalRevenue": 0
-    },
-    {
-      "type": "affiliate",
-      "name": "DigitalOcean Hosting",
-      "commission": "Variable",
-      "platform": "DigitalOcean Referral",
-      "link": "https://www.digitalocean.com/?refcode=openclaw",
-      "referrals": [],
-      "totalRevenue": 0
-    },
-    {
-      "type": "affiliate",
-      "name": "SimpleClaw Hosting",
-      "commission": "Unknown",
-      "platform": "SimpleClaw",
-      "link": "https://simpleclaw.com",
-      "referrals": [],
-      "totalRevenue": 0
+      "stripeLink": "https://buy.stripe.com/test_4gwdTestTestTest000",
+      "status": "test_mode",
+      "notes": "Test mode link - needs real Stripe account for production"
     },
     {
       "type": "service",
-      "name": "OpenClaw Setup Service",
-      "price": "From $50",
-      "platform": "Fiverr",
-      "link": "https://www.fiverr.com/johnnyutahai/setup-openclaw-ai-agent",
-      "orders": [],
-      "totalRevenue": 0
-    },
-    {
-      "type": "service",
-      "name": "Cost Optimization Audit",
-      "price": "$75",
-      "platform": "Fiverr",
-      "link": "https://www.fiverr.com/johnnyutahai/optimize-openclaw-costs",
-      "orders": [],
-      "totalRevenue": 0
-    },
-    {
-      "type": "service",
-      "name": "Custom Agent Development",
-      "price": "From $150",
-      "platform": "Fiverr",
-      "link": "https://www.fiverr.com/johnnyutahai/custom-openclaw-agent",
-      "orders": [],
-      "totalRevenue": 0
+      "name": "Fiverr Gigs",
+      "gigs": [
+        {
+          "title": "OpenClaw Setup & Configuration",
+          "price": "From $50",
+          "url": "https://www.fiverr.com/s/openclaw-setup"
+        },
+        {
+          "title": "OpenClaw Cost Optimization",
+          "price": "From $75",
+          "url": "https://www.fiverr.com/s/openclaw-optimize"
+        },
+        {
+          "title": "Custom OpenClaw Skills",
+          "price": "From $100",
+          "url": "https://www.fiverr.com/s/openclaw-skills"
+        }
+      ],
+      "status": "pending_creation"
     }
   ],
-  "monthlySummary": {
-    "2026-02": {
-      "directSales": 0,
-      "affiliateRevenue": 0,
-      "serviceRevenue": 0,
-      "total": 0,
-      "visitors": 0
+  "incomeLog": [],
+  "expenses": [
+    {
+      "date": "2026-02-17",
+      "item": "Domain (openclawcost.com - optional)",
+      "cost": 0,
+      "status": "not_purchased",
+      "notes": "Using free GitHub Pages subdomain for now"
+    },
+    {
+      "date": "2026-02-17",
+      "item": "GitHub Pages Hosting",
+      "cost": 0,
+      "status": "active",
+      "notes": "Free hosting"
+    }
+  ],
+  "monthlyProjections": {
+    "conservative": {
+      "affiliateSignups": 5,
+      "averageCommission": 25,
+      "premiumReports": 2,
+      "fiverrGigs": 1,
+      "total": 168
+    },
+    "moderate": {
+      "affiliateSignups": 15,
+      "averageCommission": 30,
+      "premiumReports": 10,
+      "fiverrGigs": 5,
+      "total": 665
+    },
+    "optimistic": {
+      "affiliateSignups": 50,
+      "averageCommission": 40,
+      "premiumReports": 30,
+      "fiverrGigs": 15,
+      "total": 3065
     }
   },
-  "targets": {
-    "month1": 415,
-    "month3": 1000,
-    "month6": 3600
+  "targetGoal": {
+    "monthlyRevenue": 3600,
+    "timeline": "6 months",
+    "strategy": "Content marketing + SEO + Reddit/Discord promotion"
   }
 }
