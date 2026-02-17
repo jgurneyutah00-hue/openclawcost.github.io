@@ -1,44 +1,42 @@
 #!/bin/bash
-# OpenClaw Cost Guide - Deployment Script
-# Deploys to GitHub Pages
 
-set -e
+# OpenClaw Cost Calculator - Deploy Script
+# Pushes changes to GitHub Pages
 
-echo "🚀 Deploying OpenClaw Cost Guide..."
+echo "🚀 Deploying OpenClaw Cost Calculator..."
 
-# Initialize git repo if not exists
-if [ ! -d ".git" ]; then
-    git init
-    git branch -m main
-fi
+# Navigate to project directory
+cd "$(dirname "$0")"
 
-# Check if remote exists, if not prompt for it
-if ! git remote get-url origin > /dev/null 2>&1; then
-    echo "Please create a GitHub repository and add it as remote:"
-    echo "  git remote add origin https://github.com/YOUR_USERNAME/openclaw-cost-guide.git"
-    exit 1
-fi
+# Add all changes
+git add -A
 
-# Add all files
-git add .
-
-# Commit
-git commit -m "Initial deployment: OpenClaw Cost Calculator
-
-- Interactive cost calculator with real-time estimates
-- Hosting comparison tables
-- Cost-saving strategies
-- Revenue monetization: Stripe, affiliates, Fiverr
-- Mobile-responsive design
-- SEO optimized
-
-Deployed: $(date)" || echo "Nothing to commit"
+# Commit with timestamp
+COMMIT_MSG="Deploy: $(date '+%Y-%m-%d %H:%M:%S')"
+echo "💬 Commit message: $COMMIT_MSG"
+git commit -m "$COMMIT_MSG"
 
 # Push to GitHub
-git push -u origin main || echo "Push failed - may need to set up remote"
+echo "📤 Pushing to GitHub..."
+git push origin main
 
-echo ""
-echo "✅ Deployment complete!"
-echo "🌐 Enable GitHub Pages in repository settings:"
-echo "   Settings > Pages > Source > Deploy from main branch"
-echo ""
+# Wait for deployment
+echo "⏳ Waiting for GitHub Pages to build..."
+sleep 10
+
+# Check deployment status
+SITE_URL="https://jgurneyutah00-hue.github.io/openclawcost.github.io/"
+echo "🌐 Checking deployment at $SITE_URL"
+
+# Try to fetch the site
+STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$SITE_URL")
+
+if [ "$STATUS" = "200" ]; then
+    echo "✅ Deployment successful!"
+    echo "🌐 Live at: $SITE_URL"
+else
+    echo "⏳ Site returning HTTP $STATUS - may still be building"
+    echo "🌐 Check manually at: $SITE_URL"
+fi
+
+echo "✨ Done!"

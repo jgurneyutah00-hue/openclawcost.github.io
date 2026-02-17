@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jgurneyutah00-hue.github.io/openclawcost.github.io/sitemap.xml
