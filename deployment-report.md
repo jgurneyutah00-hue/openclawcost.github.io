@@ -4,7 +4,7 @@
 
 **Status:** ✅ DEPLOYED AND LIVE
 
-**Live URL:** https://openclawcost.github.io
+**Live URL:** https://jgurneyutah00-hue.github.io/openclawcost.github.io/
 
 **Deployment Date:** February 17, 2026
 

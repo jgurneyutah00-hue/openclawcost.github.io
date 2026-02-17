@@ -6,7 +6,7 @@ A comprehensive web application for calculating OpenClaw hosting and API costs, 
 
 ## 🌐 Live Website
 
-**Visit:** https://openclawcost.github.io
+**Visit:** https://jgurneyutah00-hue.github.io/openclawcost.github.io/
 
 ## ✨ Features
 
